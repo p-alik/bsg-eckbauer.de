@@ -1,5 +1,12 @@
 # Changelog — Eckbauer Theme
 
+## 1.3.0 — 2026-09-27
+
+### Changed
+- Members-only comment logic (post-level and per-comment hiding) moved into the separate
+  **Eckbauer Kommentare** plugin (`plugins/eckbauer-comments`) so it works with any theme.
+  **Install and activate the plugin before uploading this version**, otherwise comments are no longer hidden.
+
 ## 1.2.1 — 2026-07-11
 
 ### Fixed
