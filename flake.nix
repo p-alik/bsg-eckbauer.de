@@ -147,19 +147,28 @@
             --skip-email
         fi
 
-        # ── Theme symlink ────────────────────────────────────────────────────
-        THEME_LINK="$WP_DIR/wp-content/themes/eckbauer"
-        THEME_SRC="$REPO_ROOT/themes/eckbauer"
+        # ── Theme / plugin symlinks ──────────────────────────────────────────
+        link_src() {
+          local src="$1" link="$2"
+          if [ -d "$link" ] && [ ! -L "$link" ]; then
+            echo "==> Skipping symlink: $link is a real directory"
+          elif [ ! -L "$link" ]; then
+            echo "==> Symlinking $src..."
+            rm -rf "$link"
+            ln -sf "$src" "$link"
+          fi
+        }
+        for t in "$REPO_ROOT"/themes/*/; do
+          t="''${t%/}"
+          link_src "$t" "$WP_DIR/wp-content/themes/$(basename "$t")"
+        done
+        for p in "$REPO_ROOT"/plugins/*/; do
+          p="''${p%/}"
+          link_src "$p" "$WP_DIR/wp-content/plugins/$(basename "$p")"
+        done
 
-        if [ -d "$THEME_LINK" ] && [ ! -L "$THEME_LINK" ]; then
-          echo "==> Skipping symlink: $THEME_LINK is a real directory"
-        elif [ ! -L "$THEME_LINK" ]; then
-          echo "==> Symlinking eckbauer child theme..."
-          rm -rf "$THEME_LINK"
-          ln -sf "$THEME_SRC" "$THEME_LINK"
-        fi
-
-        wp theme activate eckbauer --path="$WP_DIR"
+        wp plugin activate eckbauer-comments --path="$WP_DIR"
+        wp theme activate "''${WP_THEME:-eckbauer}" --path="$WP_DIR"
 
         # Pin WP_HOME / WP_SITEURL as PHP constants in wp-config.php so they
         # take absolute precedence over DB options and any plugin option locks.
@@ -216,19 +225,26 @@
       '';
     };
 
-    # ── theme-zip: package the child theme for WP admin upload ──────────────
-    themeZip = pkgs.writeShellApplication {
-      name = "theme-zip";
+    # ── theme-zip / plugin-zip: package for WP admin upload ────────────────
+    mkZipApp = kind: default: pkgs.writeShellApplication {
+      name = "${kind}-zip";
       runtimeInputs = [ pkgs.zip ];
       text = ''
         REPO_ROOT="$(pwd)"
-        OUT="$REPO_ROOT/eckbauer.zip"
+        NAME="''${1:-${default}}"
+        if [ ! -d "$REPO_ROOT/${kind}s/$NAME" ]; then
+          echo "ERROR: ${kind}s/$NAME not found" >&2
+          exit 1
+        fi
+        OUT="$REPO_ROOT/$NAME.zip"
         rm -f "$OUT"
-        cd "$REPO_ROOT/themes"
-        zip -r "$OUT" eckbauer
-        echo "==> Created $OUT — upload via WP Admin → Appearance → Themes → Add New"
+        cd "$REPO_ROOT/${kind}s"
+        zip -r "$OUT" "$NAME" -x '*/.*'
+        echo "==> Created $OUT — upload via WP Admin → ${kind}s → Add New → Upload"
       '';
     };
+    themeZip  = mkZipApp "theme" "eckbauer";
+    pluginZip = mkZipApp "plugin" "eckbauer-comments";
 
     # ── import-backup: restore an UpdraftPlus backup into the local WP instance
     importBackup = pkgs.writeShellApplication {
@@ -401,6 +417,7 @@
     packages.${system} = {
       default = wpDev;
       theme-zip = themeZip;
+      plugin-zip = pluginZip;
       import-backup = importBackup;
     };
 
@@ -413,6 +430,10 @@
         type = "app";
         program = "${themeZip}/bin/theme-zip";
       };
+      plugin-zip = {
+        type = "app";
+        program = "${pluginZip}/bin/plugin-zip";
+      };
       import-backup = {
         type = "app";
         program = "${importBackup}/bin/import-backup";
@@ -424,7 +445,7 @@
       shellHook = ''
         echo "WordPress dev tools in PATH: php, mysql, wp"
         echo "Run 'nix run' to start the local server, or 'wp-dev' inside this shell."
-        echo "Run 'nix run .#theme-zip' to package the child theme for upload."
+        echo "Run 'nix run .#theme-zip [NAME]' / 'nix run .#plugin-zip [NAME]' to package for upload."
         echo "Run 'nix run .#import-backup [DIR]' to restore an UpdraftPlus backup."
       '';
     };

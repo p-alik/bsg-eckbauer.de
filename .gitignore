@@ -3,3 +3,6 @@
 .mysql/
 result
 .wp-host
+
+# upload packages (nix run .#theme-zip / .#plugin-zip)
+*.zip
