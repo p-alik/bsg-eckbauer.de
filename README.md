@@ -179,10 +179,14 @@ Full Site Editing theme, successor of the Twenty Ten child theme.
 - **Dark / light / auto** — palette tokens in `theme.json` use CSS `light-dark()`; the
   header toggle (`eckbauer/theme-toggle`) cycles *Auto → Hell → Dunkel*, stores the choice
   in `localStorage` and an inline `<head>` script applies it before first paint.
-- **Mobile first** — sticky header; the core Navigation block collapses into an overlay
-  below 1100 px with accordion submenus; content + sidebar side by side from 960 px,
+- **Header** — club brand (4×4 chessboard logo, name, "Gegründet 1827") above a charcoal
+  menu bar that stays pinned while scrolling; the current section is highlighted in gold.
+- **Mobile first** — the core Navigation block collapses into an overlay
+  below 900 px with accordion submenus; content + sidebar side by side from 960 px,
   stacked below (a calendar icon in the header jumps to the *Termine* box).
 - **Post cards** in an auto-fill grid with category, excerpt, date and reading time.
+- **Parent pages** without content of their own (e.g. *BMM*, *Archiv*) list their
+  sub-pages, taken from the menu hierarchy.
 - **Custom blocks** (no build step, plain JS): `eckbauer/theme-toggle`,
   `eckbauer/breadcrumbs` (+ BreadcrumbList JSON-LD), `eckbauer/reading-time`.
 - **TablePress** — theme colours in both modes, zebra rows, horizontal scroll with
@@ -203,8 +207,8 @@ themes/eckbauer-modern/
 ├── style.css           ← Theme header + layout/component CSS
 ├── functions.php       ← Assets, <head> output (scheme script, OG, manifest), helpers
 ├── templates/          ← home, index, single, page, page-sidebar, archive, search, 404
-├── parts/              ← header, footer, sidebar
-├── patterns/           ← banner, post-grid, footer-links
+├── parts/              ← header (brand), navbar (sticky menu), footer, sidebar
+├── patterns/           ← brand, post-grid, footer-links, banner (optional hero)
 ├── styles/             ← Style variations
 ├── blocks/             ← theme-toggle, breadcrumbs, reading-time
 └── assets/             ← css/, js/, fonts/, images/

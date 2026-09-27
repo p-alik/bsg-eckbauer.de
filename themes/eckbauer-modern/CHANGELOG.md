@@ -7,7 +7,11 @@ Initial release: a block theme (Full Site Editing) replacing the Twenty Ten chil
 ### Added
 - Dark / light / auto colour scheme: `light-dark()` palette tokens in `theme.json`, a toggle block in the
   header (persisted in `localStorage`, applied before first paint), dynamic `theme-color` meta.
-- Mobile-first layout: sticky header, core navigation with overlay menu and accordion submenus, content +
+- Header after the v3 mockup: chessboard logo, club name, "Gegründet 1827"; charcoal menu bar below
+  that stays pinned while scrolling, current section highlighted in gold. The photo banner is kept as an
+  optional pattern.
+- Parent pages without content list their sub-pages (from the menu hierarchy).
+- Mobile-first layout: core navigation with overlay menu and accordion submenus, content +
   sticky sidebar on desktop (≥ 960 px), stacked on mobile with a "Termine" jump link in the header.
 - Post cards in an auto-fill grid with category, excerpt, date and reading time.
 - Custom blocks: `eckbauer/theme-toggle`, `eckbauer/breadcrumbs` (with BreadcrumbList JSON-LD),

@@ -169,3 +169,67 @@ add_filter( 'render_block_core/image', function ( $html, $block ) {
     }
     return $tags->get_updated_html();
 }, 10, 2 );
+
+// Core marks page links as current, but not the custom "Startseite" link.
+// Compare paths only, so it also works when the menu holds an absolute URL of another host.
+$eckbauer_modern_mark_home = function ( $html, $block ) {
+    if ( ! ( is_front_page() || ( is_home() && ! is_paged() ) ) ) {
+        return $html;
+    }
+    $url  = $block['attrs']['url'] ?? '';
+    $path = fn ( $u ) => untrailingslashit( (string) wp_parse_url( $u, PHP_URL_PATH ) );
+    if ( '' === $url || $path( $url ) !== $path( home_url( '/' ) ) ) {
+        return $html;
+    }
+    $tags = new WP_HTML_Tag_Processor( $html );
+    if ( $tags->next_tag( 'li' ) ) {
+        $tags->add_class( 'current-menu-item' );
+        if ( $tags->next_tag( 'a' ) ) {
+            $tags->set_attribute( 'aria-current', 'page' );
+        }
+    }
+    return $tags->get_updated_html();
+};
+add_filter( 'render_block_core/navigation-link', $eckbauer_modern_mark_home, 10, 2 );
+add_filter( 'render_block_core/navigation-submenu', $eckbauer_modern_mark_home, 10, 2 );
+
+// Parent pages without content of their own (e.g. "BMM", "Archiv") list their sub-pages.
+// The hierarchy lives in the menu, not in post_parent, so children come from the menu items.
+function eckbauer_modern_menu_children( $page_id ) {
+    $parents = get_posts( [
+        'post_type'   => 'nav_menu_item',
+        'numberposts' => 1,
+        'fields'      => 'ids',
+        'meta_query'  => [
+            [ 'key' => '_menu_item_object_id', 'value' => $page_id ],
+            [ 'key' => '_menu_item_object', 'value' => 'page' ],
+        ],
+    ] );
+    if ( ! $parents ) {
+        return [];
+    }
+    $children = get_posts( [
+        'post_type'   => 'nav_menu_item',
+        'numberposts' => -1,
+        'orderby'     => 'menu_order',
+        'order'       => 'ASC',
+        'meta_key'    => '_menu_item_menu_item_parent',
+        'meta_value'  => $parents[0],
+    ] );
+    return array_map( 'wp_setup_nav_menu_item', $children );
+}
+
+add_filter( 'render_block_core/post-content', function ( $html, $block, $instance ) {
+    $post_id = $instance->context['postId'] ?? 0;
+    if ( ! $post_id || 'page' !== get_post_type( $post_id ) || '' !== trim( wp_strip_all_tags( get_post_field( 'post_content', $post_id ) ) ) ) {
+        return $html;
+    }
+    $items = '';
+    foreach ( eckbauer_modern_menu_children( $post_id ) as $item ) {
+        $items .= sprintf( '<li><a href="%s">%s</a></li>', esc_url( $item->url ), esc_html( $item->title ) );
+    }
+    if ( '' === $items ) {
+        return $html;
+    }
+    return '<div class="wp-block-post-content"><ul class="eb-subpages">' . $items . '</ul></div>';
+}, 10, 3 );

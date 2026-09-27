@@ -186,6 +186,7 @@
 	},
 	"templateParts": [
 		{ "name": "header",  "title": "Kopfbereich",  "area": "header" },
+		{ "name": "navbar",  "title": "Menüleiste",   "area": "header" },
 		{ "name": "footer",  "title": "Fußbereich",   "area": "footer" },
 		{ "name": "sidebar", "title": "Seitenleiste", "area": "uncategorized" }
 	],

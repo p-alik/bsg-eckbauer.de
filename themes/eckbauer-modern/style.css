@@ -52,35 +52,82 @@ img { height: auto; }
 	color: #1e1e1e;
 }
 
-/* ── Header ────────────────────────────────────────────────────────────────── */
-/* The template-part wrapper is the sticky element (a sticky child of a
-   same-height wrapper would never stick). */
-.wp-site-blocks > header.wp-block-template-part {
+/* ── Header: club brand (scrolls away) ─────────────────────────────────────── */
+.eb-brand {
+	background: var(--wp--preset--color--surface);
+	border-bottom: 3px solid var(--wp--preset--color--ink);
+}
+.eb-brand__inner { gap: 1rem; }
+.eb-brand__logo { min-width: 0; }
+
+/* 4×4 chessboard logo */
+.eb-board {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	flex: none;
+	inline-size: 3.5rem;
+	block-size: 3.5rem;
+	border: 1px solid #555;
+}
+.eb-board span { background: var(--wp--preset--color--gold); }
+/* checker pattern: dark squares on (row + col) odd */
+.eb-board span:nth-child(8n+2), .eb-board span:nth-child(8n+4),
+.eb-board span:nth-child(8n+5), .eb-board span:nth-child(8n+7) { background: #1a1a1a; }
+
+.eb-brand p { margin: 0; }
+.eb-brand__title {
+	font-family: var(--wp--preset--font-family--serif);
+	font-size: clamp(1.05rem, 0.9rem + 0.8vw, 1.4rem);
+	font-weight: 650;
+	line-height: 1.2;
+}
+.eb-brand__title a { color: var(--wp--preset--color--contrast); text-decoration: none; }
+.eb-brand__title a:hover { color: var(--wp--preset--color--accent); }
+.eb-brand__tagline,
+.eb-brand__year span {
+	color: var(--wp--preset--color--muted);
+	font-size: 0.7rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+.eb-brand__year {
+	text-align: right;
+	font-family: var(--wp--preset--font-family--serif);
+	font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+	font-weight: 600;
+	line-height: 1;
+	color: var(--wp--preset--color--gold);
+	flex: none;
+}
+.eb-brand__year span {
+	display: block;
+	font-family: var(--wp--preset--font-family--system);
+	font-weight: 400;
+	margin-bottom: 0.2rem;
+}
+@media (max-width: 599px) {
+	.eb-board { inline-size: 2.75rem; block-size: 2.75rem; }
+	.eb-brand__tagline { font-size: 0.62rem; }
+	.eb-brand__year { display: none; }
+}
+
+/* ── Menu bar (sticky) ──────────────────────────────────────────────────────
+   The navbar template part is a direct child of .wp-site-blocks, so it can
+   stick while the brand above scrolls away. */
+.wp-site-blocks > .eb-navbar {
 	position: sticky;
 	top: var(--wp-admin--admin-bar--height, 0px);
 	z-index: 100;
+	margin-block-start: 0;
 	view-transition-name: eb-header;
 }
 @media (max-width: 600px) {
 	/* Admin bar is not fixed on small screens */
-	.wp-site-blocks > header.wp-block-template-part { top: 0; }
+	.wp-site-blocks > .eb-navbar { top: 0; }
 }
-.wp-site-blocks > header.wp-block-template-part + * { margin-block-start: 0; }
+.wp-site-blocks > .eb-navbar + * { margin-block-start: 0; }
 
-.eb-site-header .wp-block-site-title {
-	font-family: var(--wp--preset--font-family--serif);
-	line-height: 1.15;
-	margin: 0;
-}
-.eb-site-header .wp-block-site-title a {
-	color: inherit;
-	text-decoration: none;
-}
-.eb-site-header .wp-block-site-title a:hover { color: var(--wp--preset--color--gold); }
-
-.eb-site-header .wp-block-site-title { max-width: 17rem; text-wrap: balance; }
-
-/* Header gains a shadow once the page scrolls — CSS scroll-driven, no JS. */
+/* Menu bar gains a shadow once the page scrolls — CSS scroll-driven, no JS. */
 @supports (animation-timeline: scroll()) {
 	@keyframes eb-header-lift {
 		to { box-shadow: 0 2px 12px rgb(0 0 0 / 0.35); }
@@ -88,7 +135,46 @@ img { height: auto; }
 	.eb-site-header {
 		animation: eb-header-lift linear both;
 		animation-timeline: scroll(root);
-		animation-range: 0 6rem;
+		animation-range: 4rem 8rem;
+	}
+}
+
+/* Desktop menu items as flat tabs, current item highlighted in gold */
+@media (min-width: 900px) {
+	.eb-site-header .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content {
+		padding: 0.7rem 1rem;
+		border-right: 1px solid #333;
+		letter-spacing: 0.03em;
+	}
+	.eb-site-header .wp-block-navigation__container > .wp-block-navigation-item:first-child > .wp-block-navigation-item__content {
+		border-left: 1px solid #333;
+	}
+	.eb-site-header .wp-block-navigation__container > .wp-block-navigation-item:hover {
+		background: #2a2a2a;
+	}
+	.eb-site-header .wp-block-navigation__container > .wp-block-navigation-item.has-child > .wp-block-navigation-item__content {
+		padding-right: 0.25rem;
+		border-right: 0;
+	}
+	.eb-site-header .wp-block-navigation__container > .wp-block-navigation-item.has-child > .wp-block-navigation__submenu-icon {
+		width: auto !important;
+		height: auto !important;
+		padding: 0 0.75rem 0 0.15rem;
+		margin: 0;
+		align-self: stretch;
+		display: flex;
+		align-items: center;
+		border-right: 1px solid #333;
+	}
+	.eb-site-header .wp-block-navigation__container > .current-menu-item,
+	.eb-site-header .wp-block-navigation__container > .current-menu-ancestor {
+		background: var(--wp--preset--color--gold);
+	}
+	.eb-site-header .wp-block-navigation__container > .current-menu-item > .wp-block-navigation-item__content,
+	.eb-site-header .wp-block-navigation__container > .current-menu-ancestor > .wp-block-navigation-item__content,
+	.eb-site-header .wp-block-navigation__container > .current-menu-item > .wp-block-navigation__submenu-icon,
+	.eb-site-header .wp-block-navigation__container > .current-menu-ancestor > .wp-block-navigation__submenu-icon {
+		color: #1a1a1a !important;
 	}
 }
 
@@ -163,9 +249,9 @@ body:not(:has(#termine)) .eb-jump { display: none; }
 	color: var(--wp--preset--color--gold);
 }
 
-/* Core collapses the menu below 600px only; 7 top-level items plus the long
-   club name need ~1100px, so keep the hamburger up to there. */
-@media (min-width: 600px) and (max-width: 1099px) {
+/* Core collapses the menu below 600px only; the 7 top-level items plus the
+   tools need ~900px, so keep the hamburger up to there. */
+@media (min-width: 600px) and (max-width: 899px) {
 	.eb-site-header .wp-block-navigation__responsive-container-open:not(.always-shown) { display: flex; }
 	.eb-site-header .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) { display: none; }
 }
@@ -382,6 +468,20 @@ body:not(:has(#termine)) .eb-jump { display: none; }
 }
 .wp-block-query-pagination a:hover { background: var(--wp--preset--color--surface); }
 
+/* Parent pages without own content list their sub-pages */
+.eb-subpages { list-style: none; padding: 0; display: grid; gap: 0.5rem; }
+.eb-subpages a {
+	display: block;
+	padding: 0.8rem 1rem;
+	background: var(--wp--preset--color--surface);
+	border: 1px solid var(--wp--preset--color--border);
+	border-left: 3px solid var(--wp--preset--color--gold);
+	border-radius: 6px;
+	text-decoration: none;
+	font-weight: 600;
+}
+.eb-subpages a:hover { border-color: var(--wp--preset--color--gold); }
+
 /* ── Single post / page ────────────────────────────────────────────────────── */
 .eb-meta {
 	color: var(--wp--preset--color--muted);
@@ -493,6 +593,4 @@ body:not(:has(#termine)) .eb-jump { display: none; }
 }
 
 /* ── Mobile tweaks ─────────────────────────────────────────────────────────── */
-@media (max-width: 599px) {
-	.eb-site-header .wp-block-site-title { font-size: 1rem !important; max-width: 12rem; }
-}
+
