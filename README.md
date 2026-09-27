@@ -192,6 +192,8 @@ Full Site Editing theme, successor of the Twenty Ten child theme.
   Navigation*; the theme never overwrites it. To regenerate it from the file, delete the
   "Hauptmenü" navigation and open any admin page. The classic "Menu 1" stays untouched
   for the old theme.
+  The *Verein* menu ends with a login link (CSS class `eb-loginout`) that shows
+  *Anmelden* or *Abmelden* depending on the visitor.
 - **Parent pages** without content of their own (e.g. *BMM*, *Archiv*) list their
   sub-pages, taken from the Hauptmenü.
 - **Custom blocks** (no build step, plain JS): `eckbauer/theme-toggle`,

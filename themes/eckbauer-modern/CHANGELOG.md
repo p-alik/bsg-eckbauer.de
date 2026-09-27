@@ -13,6 +13,8 @@ Initial release: a block theme (Full Site Editing) replacing the Twenty Ten chil
 - New main menu structure (Startseite · Turniere · Archiv · Historie · Verein · Impressum), defined in
   `inc/navigation.php` and created once as the "Hauptmenü" navigation; the header block is pointed at it.
 - Parent pages without content list their sub-pages (from the Hauptmenü).
+- "Nur für Mitglieder" moved from the sidebar into the Verein menu: "Alte Homepage (Nov 2013)" and a
+  login link that switches between Anmelden/Abmelden and returns to the current page.
 - Mobile-first layout: core navigation with overlay menu and accordion submenus, content +
   sticky sidebar on desktop (≥ 960 px), stacked on mobile with a "Termine" jump link in the header.
 - Post cards in an auto-fill grid with category, excerpt, date and reading time.

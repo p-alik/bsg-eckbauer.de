@@ -17,7 +17,8 @@ const ECKBAUER_MODERN_NAV_SLUG = 'eckbauer-hauptmenue';
 /**
  * Menu definition. Entries:
  *   [ label, target, children? ]
- * target: page slug, absolute URL, 'home', 'upload:<path>' or null (label only).
+ * target: page slug, absolute URL, 'home', 'login' (Anmelden/Abmelden),
+ *         'upload:<path>' or null (label only).
  */
 function eckbauer_modern_menu_definition() {
 	return [
@@ -60,6 +61,8 @@ function eckbauer_modern_menu_definition() {
 			[ 'Aufnahmeantrag', 'upload:2017/09/aufnahmeantrag.pdf' ],
 			[ 'Mitgliedsbeiträge', 'mitgliedsbeitraege' ],
 			[ 'Lageplan', 'reiseroute' ],
+			[ 'Alte Homepage (Nov 2013)', 'https://bsg-eckbauer.de/v1.html' ],
+			[ 'Anmelden', 'login' ],
 		] ],
 		[ 'Impressum', 'impressum-2', [
 			[ 'Datenschutzerklärung', 'datenschutzerklaerung' ],
@@ -77,6 +80,9 @@ function eckbauer_modern_menu_attrs( $label, $target ) {
 	}
 	if ( 'home' === $target ) {
 		return $attrs + [ 'type' => 'custom', 'kind' => 'custom', 'url' => home_url( '/' ) ];
+	}
+	if ( 'login' === $target ) {
+		return $attrs + [ 'type' => 'custom', 'kind' => 'custom', 'url' => wp_login_url(), 'className' => 'eb-loginout' ];
 	}
 	if ( 0 === strpos( $target, 'upload:' ) ) {
 		$url = trailingslashit( wp_get_upload_dir()['baseurl'] ) . substr( $target, 7 );
@@ -179,3 +185,32 @@ function eckbauer_modern_menu_children( $page_id ) {
 	}
 	return $children;
 }
+
+// The "eb-loginout" menu link becomes Anmelden or Abmelden and returns to the current page.
+// (core/loginout is not allowed inside a navigation submenu.) Logged-in pages are not
+// page-cached, so the per-user output is safe.
+add_filter( 'render_block_core/navigation-link', function ( $html, $block ) {
+	if ( false === strpos( $block['attrs']['className'] ?? '', 'eb-loginout' ) ) {
+		return $html;
+	}
+	$here = is_singular() ? get_permalink() : home_url( add_query_arg( [] ) );
+	if ( is_user_logged_in() ) {
+		$url   = wp_logout_url( $here );
+		$label = __( 'Abmelden', 'eckbauer-modern' );
+	} else {
+		$url   = wp_login_url( $here );
+		$label = __( 'Anmelden', 'eckbauer-modern' );
+	}
+	$tags = new WP_HTML_Tag_Processor( $html );
+	if ( $tags->next_tag( 'a' ) ) {
+		$tags->set_attribute( 'href', $url );
+		$tags->set_attribute( 'rel', 'nofollow' );
+	}
+	$html = $tags->get_updated_html();
+	return preg_replace(
+		'#(<span class="wp-block-navigation-item__label">).*?(</span>)#s',
+		'${1}' . esc_html( $label ) . '${2}',
+		$html,
+		1
+	);
+}, 10, 2 );
