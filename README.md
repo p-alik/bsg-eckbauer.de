@@ -179,7 +179,7 @@ Full Site Editing theme, successor of the Twenty Ten child theme.
 - **Dark / light / auto** — palette tokens in `theme.json` use CSS `light-dark()`; the
   header toggle (`eckbauer/theme-toggle`) cycles *Auto → Hell → Dunkel*, stores the choice
   in `localStorage` and an inline `<head>` script applies it before first paint.
-- **Header** — club brand (4×4 chessboard logo, name, "Gegründet 1827") above a charcoal
+- **Header** — club brand (8×8 chessboard logo, name, "Gegründet 1827") above a charcoal
   menu bar that stays pinned while scrolling; the current section is highlighted in gold.
 - **Mobile first** — the core Navigation block collapses into an overlay
   below 900 px with accordion submenus; content + sidebar side by side from 960 px,

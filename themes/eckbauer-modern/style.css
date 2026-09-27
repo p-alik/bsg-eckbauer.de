@@ -60,19 +60,18 @@ img { height: auto; }
 .eb-brand__inner { gap: 1rem; }
 .eb-brand__logo { min-width: 0; }
 
-/* 4×4 chessboard logo */
+/* 8×8 chessboard logo — one conic gradient tile = 2×2 squares, so 25% tiles give 8×8.
+   Top-left (a8) is a light square, as on a real board. */
 .eb-board {
-	display: grid;
-	grid-template-columns: repeat(4, 1fr);
+	display: block;
 	flex: none;
 	inline-size: 3.5rem;
 	block-size: 3.5rem;
-	border: 1px solid #555;
+	border: 2px solid #1a1a1a;
+	background: repeating-conic-gradient(#1a1a1a 0 25%, var(--wp--preset--color--gold) 0 50%) 0 0 / 25% 25%;
+	outline: 1px solid color-mix(in srgb, var(--wp--preset--color--gold) 60%, transparent);
+	outline-offset: 0;
 }
-.eb-board span { background: var(--wp--preset--color--gold); }
-/* checker pattern: dark squares on (row + col) odd */
-.eb-board span:nth-child(8n+2), .eb-board span:nth-child(8n+4),
-.eb-board span:nth-child(8n+5), .eb-board span:nth-child(8n+7) { background: #1a1a1a; }
 
 .eb-brand p { margin: 0; }
 .eb-brand__title {

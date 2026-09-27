@@ -11,7 +11,7 @@
 <!-- wp:group {"className":"eb-brand__inner","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between","verticalAlignment":"center"}} -->
 <div class="wp-block-group eb-brand__inner"><!-- wp:group {"className":"eb-brand__logo","style":{"spacing":{"blockGap":"1rem"}},"layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
 <div class="wp-block-group eb-brand__logo"><!-- wp:html -->
-<a class="eb-board" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-hidden="true" tabindex="-1"><?php echo str_repeat( '<span></span>', 16 ); ?></a>
+<a class="eb-board" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-hidden="true" tabindex="-1"></a>
 <!-- /wp:html -->
 
 <!-- wp:group {"style":{"spacing":{"blockGap":"0.2rem"}},"layout":{"type":"flex","orientation":"vertical"}} -->
