@@ -61,7 +61,7 @@ img { height: auto; }
 .eb-brand__logo { min-width: 0; }
 
 /* 8×8 chessboard logo — one conic gradient tile = 2×2 squares, so 25% tiles give 8×8.
-   Top-left (a8) is a light square, as on a real board; a white pawn stands on g7. */
+   Top-left (a8) is a light square, as on a real board; a white pawn stands on h8. */
 .eb-board {
 	display: block;
 	flex: none;
@@ -69,8 +69,8 @@ img { height: auto; }
 	block-size: 3.5rem;
 	border: 2px solid #1a1a1a;
 	background:
-		/* white pawn on g7: column 7, row 2 → position (6/7, 1/7) of a 1/8 tile */
-		url("assets/images/pawn-white.svg") calc(6 / 7 * 100%) calc(1 / 7 * 100%) / 12.5% 12.5% no-repeat,
+		/* white pawn on h8: top-right square */
+		url("assets/images/pawn-white.svg") 100% 0 / 12.5% 12.5% no-repeat,
 		repeating-conic-gradient(#1a1a1a 0 25%, var(--wp--preset--color--gold) 0 50%) 0 0 / 25% 25%;
 	outline: 1px solid color-mix(in srgb, var(--wp--preset--color--gold) 60%, transparent);
 	outline-offset: 0;

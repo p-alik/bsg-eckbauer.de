@@ -7,7 +7,7 @@ Initial release: a block theme (Full Site Editing) replacing the Twenty Ten chil
 ### Added
 - Dark / light / auto colour scheme: `light-dark()` palette tokens in `theme.json`, a toggle block in the
   header (persisted in `localStorage`, applied before first paint), dynamic `theme-color` meta.
-- Header after the v3 mockup: 8×8 chessboard logo (CSS gradient) with a white pawn on g7, club name, "Gegründet 1827"; charcoal menu bar below
+- Header after the v3 mockup: 8×8 chessboard logo (CSS gradient) with a white pawn on h8, club name, "Gegründet 1827"; charcoal menu bar below
   that stays pinned while scrolling, current section highlighted in gold. The photo banner is kept as an
   optional pattern.
 - New main menu structure (Startseite · Turniere · Archiv · Historie · Verein · Impressum), defined in
