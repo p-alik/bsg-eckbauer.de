@@ -10,7 +10,9 @@ Initial release: a block theme (Full Site Editing) replacing the Twenty Ten chil
 - Header after the v3 mockup: chessboard logo, club name, "Gegründet 1827"; charcoal menu bar below
   that stays pinned while scrolling, current section highlighted in gold. The photo banner is kept as an
   optional pattern.
-- Parent pages without content list their sub-pages (from the menu hierarchy).
+- New main menu structure (Startseite · Turniere · Archiv · Historie · Verein · Impressum), defined in
+  `inc/navigation.php` and created once as the "Hauptmenü" navigation; the header block is pointed at it.
+- Parent pages without content list their sub-pages (from the Hauptmenü).
 - Mobile-first layout: core navigation with overlay menu and accordion submenus, content +
   sticky sidebar on desktop (≥ 960 px), stacked on mobile with a "Termine" jump link in the header.
 - Post cards in an auto-fill grid with category, excerpt, date and reading time.

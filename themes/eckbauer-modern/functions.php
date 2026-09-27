@@ -9,6 +9,8 @@ defined( 'ABSPATH' ) || exit;
 
 const ECKBAUER_MODERN_WPM = 200; // Reading speed used for the reading-time block.
 
+require_once __DIR__ . '/inc/navigation.php';
+
 function eckbauer_modern_version() {
     return wp_get_theme()->get( 'Version' );
 }
@@ -194,39 +196,15 @@ add_filter( 'render_block_core/navigation-link', $eckbauer_modern_mark_home, 10,
 add_filter( 'render_block_core/navigation-submenu', $eckbauer_modern_mark_home, 10, 2 );
 
 // Parent pages without content of their own (e.g. "BMM", "Archiv") list their sub-pages.
-// The hierarchy lives in the menu, not in post_parent, so children come from the menu items.
-function eckbauer_modern_menu_children( $page_id ) {
-    $parents = get_posts( [
-        'post_type'   => 'nav_menu_item',
-        'numberposts' => 1,
-        'fields'      => 'ids',
-        'meta_query'  => [
-            [ 'key' => '_menu_item_object_id', 'value' => $page_id ],
-            [ 'key' => '_menu_item_object', 'value' => 'page' ],
-        ],
-    ] );
-    if ( ! $parents ) {
-        return [];
-    }
-    $children = get_posts( [
-        'post_type'   => 'nav_menu_item',
-        'numberposts' => -1,
-        'orderby'     => 'menu_order',
-        'order'       => 'ASC',
-        'meta_key'    => '_menu_item_menu_item_parent',
-        'meta_value'  => $parents[0],
-    ] );
-    return array_map( 'wp_setup_nav_menu_item', $children );
-}
-
+// The hierarchy lives in the menu (all pages have post_parent 0), see inc/navigation.php.
 add_filter( 'render_block_core/post-content', function ( $html, $block, $instance ) {
     $post_id = $instance->context['postId'] ?? 0;
     if ( ! $post_id || 'page' !== get_post_type( $post_id ) || '' !== trim( wp_strip_all_tags( get_post_field( 'post_content', $post_id ) ) ) ) {
         return $html;
     }
     $items = '';
-    foreach ( eckbauer_modern_menu_children( $post_id ) as $item ) {
-        $items .= sprintf( '<li><a href="%s">%s</a></li>', esc_url( $item->url ), esc_html( $item->title ) );
+    foreach ( eckbauer_modern_menu_children( $post_id ) as [ $label, $url ] ) {
+        $items .= sprintf( '<li><a href="%s">%s</a></li>', esc_url( $url ), esc_html( $label ) );
     }
     if ( '' === $items ) {
         return $html;

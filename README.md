@@ -185,8 +185,15 @@ Full Site Editing theme, successor of the Twenty Ten child theme.
   below 900 px with accordion submenus; content + sidebar side by side from 960 px,
   stacked below (a calendar icon in the header jumps to the *Termine* box).
 - **Post cards** in an auto-fill grid with category, excerpt, date and reading time.
+- **Main menu** (*Startseite · Turniere · Archiv · Historie · Verein · Impressum*) is
+  defined in `inc/navigation.php` and created once as the navigation "Hauptmenü" on the
+  first admin page load after activation (page links are resolved by slug, so it works on
+  production without WP-CLI). From then on it is edited in *Appearance → Editor →
+  Navigation*; the theme never overwrites it. To regenerate it from the file, delete the
+  "Hauptmenü" navigation and open any admin page. The classic "Menu 1" stays untouched
+  for the old theme.
 - **Parent pages** without content of their own (e.g. *BMM*, *Archiv*) list their
-  sub-pages, taken from the menu hierarchy.
+  sub-pages, taken from the Hauptmenü.
 - **Custom blocks** (no build step, plain JS): `eckbauer/theme-toggle`,
   `eckbauer/breadcrumbs` (+ BreadcrumbList JSON-LD), `eckbauer/reading-time`.
 - **TablePress** — theme colours in both modes, zebra rows, horizontal scroll with
@@ -206,6 +213,7 @@ themes/eckbauer-modern/
 ├── theme.json          ← Design tokens (colours, fonts, spacing), block styles
 ├── style.css           ← Theme header + layout/component CSS
 ├── functions.php       ← Assets, <head> output (scheme script, OG, manifest), helpers
+├── inc/navigation.php  ← Hauptmenü definition + one-time creation
 ├── templates/          ← home, index, single, page, page-sidebar, archive, search, 404
 ├── parts/              ← header (brand), navbar (sticky menu), footer, sidebar
 ├── patterns/           ← brand, post-grid, footer-links, banner (optional hero)
@@ -230,7 +238,7 @@ use *Reset* in the Site Editor; to bring Site-Editor changes back into the repo,
 
 1. Upload + activate the **eckbauer-comments** plugin, then upload child theme 1.3.0.
 2. Upload `eckbauer-modern.zip`, check it via **Live Preview** before activating.
-3. Activate. The Navigation block converts the classic menu automatically.
+3. Activate, then open any admin page once — this creates the "Hauptmenü".
 4. Rollback: activate **Eckbauer** again — menu, widgets and comment plugin are untouched.
 
 ---
