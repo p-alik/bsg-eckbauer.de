@@ -1,0 +1,14 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "eckbauer/theme-toggle",
+	"title": "Hell/Dunkel-Umschalter",
+	"category": "theme",
+	"icon": "lightbulb",
+	"description": "Schaltet zwischen automatischem, hellem und dunklem Farbschema um.",
+	"textdomain": "eckbauer-modern",
+	"supports": { "html": false, "multiple": false },
+	"editorScript": "file:./index.js",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php"
+}

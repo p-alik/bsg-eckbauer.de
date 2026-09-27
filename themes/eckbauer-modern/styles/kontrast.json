@@ -1,0 +1,26 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.9/theme.json",
+	"version": 3,
+	"title": "Hoher Kontrast",
+	"settings": {
+		"color": {
+			"palette": [
+				{ "slug": "base",     "name": "Hintergrund",   "color": "light-dark(#ffffff, #000000)" },
+				{ "slug": "surface",  "name": "Fläche",        "color": "light-dark(#ffffff, #0a0a0a)" },
+				{ "slug": "contrast", "name": "Text",          "color": "light-dark(#000000, #ffffff)" },
+				{ "slug": "muted",    "name": "Text gedämpft", "color": "light-dark(#2b2b2b, #e0e0e0)" },
+				{ "slug": "border",   "name": "Linie",         "color": "light-dark(#000000, #ffffff)" },
+				{ "slug": "accent",   "name": "Akzent (Text)", "color": "light-dark(#5a4300, #ffd75e)" },
+				{ "slug": "gold",     "name": "Gold",          "color": "#ffd75e" },
+				{ "slug": "ink",      "name": "Anthrazit",     "color": "#000000" },
+				{ "slug": "on-ink",   "name": "Text auf Anthrazit", "color": "#ffffff" }
+			]
+		}
+	},
+	"styles": {
+		"typography": { "fontSize": "var:preset|font-size|large" },
+		"elements": {
+			"link": { "typography": { "textDecoration": "underline" } }
+		}
+	}
+}

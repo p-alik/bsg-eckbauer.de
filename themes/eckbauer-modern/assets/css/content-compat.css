@@ -1,0 +1,103 @@
+/*
+ * Legacy content compatibility — mostly dark-mode fixes for 12 years of
+ * classic-editor posts with hard-coded colours.
+ */
+
+/* Old posts use inline black text / marks (has-black-color, style="color:#000"). */
+.has-black-color,
+mark.has-black-color {
+	color: var(--wp--preset--color--contrast) !important;
+}
+mark[style*="rgba(0, 0, 0, 0)"],
+mark[style*="background-color:rgba(0,0,0,0)"] {
+	background: transparent;
+}
+
+/* Legacy captions from the classic editor */
+.wp-caption { max-width: 100%; }
+.wp-caption-text {
+	color: var(--wp--preset--color--muted);
+	font-size: var(--wp--preset--font-size--small);
+	margin-top: 0.35rem;
+}
+.alignleft  { float: left;  margin: 0.25rem 1.25rem 1rem 0; }
+.alignright { float: right; margin: 0.25rem 0 1rem 1.25rem; }
+.aligncenter { display: block; margin-inline: auto; }
+@media (max-width: 599px) {
+	.wp-block-post-content .alignleft,
+	.wp-block-post-content .alignright { float: none; margin-inline: auto; display: block; }
+}
+
+/* Third-party iframes (Google Calendar, chess viewers, maps) are light-only.
+   Give them a light card so they don't glare as white holes in dark mode. */
+iframe {
+	color-scheme: light;
+	border: 0;
+}
+:root[data-theme="dark"] :where(.wp-block-post-content, .eb-sidebar) iframe,
+:root[data-theme="dark"] :where(.wp-block-post-content, .eb-sidebar) img[src$=".gif"] {
+	background: #fff;
+	border-radius: 6px;
+	filter: brightness(0.92);
+}
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) :where(.wp-block-post-content, .eb-sidebar) iframe,
+	:root:not([data-theme="light"]) :where(.wp-block-post-content, .eb-sidebar) img[src$=".gif"] {
+		background: #fff;
+		border-radius: 6px;
+		filter: brightness(0.92);
+	}
+}
+
+/* Inline "font color" spans from the classic editor: keep hue but not black-on-dark */
+:root[data-theme="dark"] .wp-block-post-content [style*="color: #000000"],
+:root[data-theme="dark"] .wp-block-post-content [style*="color:#000000"],
+:root[data-theme="dark"] .wp-block-post-content [style*="color: #000"] {
+	color: var(--wp--preset--color--contrast) !important;
+}
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) .wp-block-post-content [style*="color: #000000"],
+	:root:not([data-theme="light"]) .wp-block-post-content [style*="color:#000000"],
+	:root:not([data-theme="light"]) .wp-block-post-content [style*="color: #000"] {
+		color: var(--wp--preset--color--contrast) !important;
+	}
+}
+
+/* Lightbox (assets/js/lightbox.js) */
+.eb-lightbox {
+	max-width: min(96vw, 1400px);
+	max-height: 94dvh;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	overflow: visible;
+}
+.eb-lightbox::backdrop { background: rgb(0 0 0 / 0.85); }
+.eb-lightbox figure { margin: 0; }
+.eb-lightbox img {
+	display: block;
+	max-width: 100%;
+	max-height: 86dvh;
+	margin-inline: auto;
+	border-radius: 4px;
+	cursor: zoom-out;
+}
+.eb-lightbox figcaption { color: #eee; text-align: center; padding-top: 0.5rem; font-size: 0.9rem; }
+.eb-lightbox__close {
+	position: fixed;
+	top: 0.75rem;
+	right: 0.75rem;
+	inline-size: 2.75rem;
+	block-size: 2.75rem;
+	border: 0;
+	border-radius: 50%;
+	background: rgb(255 255 255 / 0.15);
+	color: #fff;
+	font-size: 1.75rem;
+	line-height: 1;
+	cursor: pointer;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.eb-lightbox[open] { animation: eb-fade 0.15s ease-out; }
+	@keyframes eb-fade { from { opacity: 0; transform: scale(0.98); } }
+}

@@ -1,0 +1,31 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.9/theme.json",
+	"version": 3,
+	"title": "Klassisch",
+	"settings": {
+		"color": {
+			"palette": [
+				{ "slug": "base",     "name": "Hintergrund",   "color": "light-dark(#ffffff, #161616)" },
+				{ "slug": "surface",  "name": "Fläche",        "color": "light-dark(#f7f5f0, #202020)" },
+				{ "slug": "contrast", "name": "Text",          "color": "light-dark(#111111, #eeeeee)" },
+				{ "slug": "muted",    "name": "Text gedämpft", "color": "light-dark(#555555, #aaaaaa)" },
+				{ "slug": "border",   "name": "Linie",         "color": "light-dark(#dddddd, #3a3a3a)" },
+				{ "slug": "accent",   "name": "Akzent (Text)", "color": "light-dark(#7d6118, #d8b95e)" },
+				{ "slug": "gold",     "name": "Gold",          "color": "#c8a84b" },
+				{ "slug": "ink",      "name": "Anthrazit",     "color": "#1e1e1e" },
+				{ "slug": "on-ink",   "name": "Text auf Anthrazit", "color": "#e8e0cc" }
+			]
+		}
+	},
+	"styles": {
+		"typography": {
+			"fontFamily": "Georgia, 'Bitstream Charter', serif",
+			"lineHeight": "1.6"
+		},
+		"elements": {
+			"heading": {
+				"typography": { "fontFamily": "system-ui, 'Helvetica Neue', Arial, sans-serif", "fontWeight": "700" }
+			}
+		}
+	}
+}

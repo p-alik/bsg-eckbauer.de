@@ -1,0 +1,68 @@
+/* TablePress — tokenised colours, zebra rows, sticky header, horizontal scroll. */
+
+.tablepress-scroll-wrapper {
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+	margin-bottom: 1.5rem;
+	border: 1px solid var(--wp--preset--color--border);
+	border-radius: var(--eb-radius);
+	/* Scroll shadows hint that more columns exist */
+	background:
+		linear-gradient(to right, var(--wp--preset--color--surface) 30%, transparent) left / 2rem 100% no-repeat local,
+		linear-gradient(to left, var(--wp--preset--color--surface) 30%, transparent) right / 2rem 100% no-repeat local,
+		radial-gradient(farthest-side at 0 50%, rgb(0 0 0 / 0.2), transparent) left / 0.75rem 100% no-repeat scroll,
+		radial-gradient(farthest-side at 100% 50%, rgb(0 0 0 / 0.2), transparent) right / 0.75rem 100% no-repeat scroll,
+		var(--wp--preset--color--surface);
+}
+
+.tablepress {
+	--text-color: var(--wp--preset--color--contrast);
+	--head-text-color: var(--wp--preset--color--on-ink);
+	--head-bg-color: var(--wp--preset--color--ink);
+	--head-active-text-color: var(--wp--preset--color--gold);
+	--head-active-bg-color: var(--wp--preset--color--ink);
+	--head-sort-arrow-color: var(--wp--preset--color--gold);
+	--odd-text-color: var(--wp--preset--color--contrast);
+	--odd-bg-color: transparent;
+	--even-text-color: var(--wp--preset--color--contrast);
+	--even-bg-color: color-mix(in srgb, var(--wp--preset--color--border) 45%, transparent);
+	--hover-text-color: var(--wp--preset--color--contrast);
+	--hover-bg-color: color-mix(in srgb, var(--wp--preset--color--gold) 18%, transparent);
+	--border-color: var(--wp--preset--color--border);
+	--padding: 0.4rem 0.6rem;
+
+	margin-bottom: 0 !important;
+	font-size: var(--wp--preset--font-size--small);
+	font-variant-numeric: tabular-nums;
+	color: var(--wp--preset--color--contrast);
+}
+.tablepress-scroll-wrapper .tablepress { border: 0; }
+
+.tablepress thead th {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	background: var(--wp--preset--color--ink) !important;
+	color: var(--wp--preset--color--on-ink) !important;
+	white-space: nowrap;
+}
+.tablepress :where(td, th) { border-color: var(--wp--preset--color--border) !important; }
+.tablepress tbody tr:nth-child(even) > * { background-color: var(--even-bg-color); }
+.tablepress tbody tr:hover > * { background-color: var(--hover-bg-color); }
+
+/* Some tables were styled with fixed layout + clipped cells in TablePress'
+   custom CSS; let columns size to their content and scroll instead. */
+.besten6,
+.besten4,
+.tablepress-fame,
+.tablepress-vorstand {
+	table-layout: auto !important;
+	overflow: visible !important;
+}
+
+/* Dark mode: neutralise per-table background colours from TablePress custom CSS */
+:root[data-theme="dark"] .tablepress :where(td, th) { background-image: none; }
+:root[data-theme="dark"] .tablepress td[style*="background"] { color: #1e1e1e; }
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) .tablepress td[style*="background"] { color: #1e1e1e; }
+}

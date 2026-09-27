@@ -1,0 +1,18 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "eckbauer/breadcrumbs",
+	"title": "Brotkrumen-Navigation",
+	"category": "theme",
+	"icon": "arrow-right-alt2",
+	"description": "Zeigt den Pfad zur aktuellen Seite (Startseite › Kategorie › Beitrag).",
+	"textdomain": "eckbauer-modern",
+	"usesContext": [ "postId", "postType" ],
+	"supports": {
+		"html": false,
+		"typography": { "fontSize": true },
+		"spacing": { "margin": true }
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}
