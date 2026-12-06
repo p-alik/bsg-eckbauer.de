@@ -305,20 +305,34 @@
           trap 'mysqladmin -h "$DB_HOST" -P "$DB_PORT" -u root shutdown 2>/dev/null || kill "$MYSQLD_PID" 2>/dev/null || true' EXIT INT TERM
         fi
 
+        # Themes/plugins symlinked from this repo must not be overwritten by the
+        # backup: unzip would write straight through the symlink into the repo.
+        repo_excludes() {
+          local kind="$1" l
+          for l in "$WP_DIR/wp-content/$kind"/*; do
+            [ -L "$l" ] && printf '%s\n' "$kind/$(basename "$l")/*"
+          done
+        }
+        mapfile -t THEME_EXCLUDES  < <(repo_excludes themes)
+        mapfile -t PLUGIN_EXCLUDES < <(repo_excludes plugins)
+
         cd "$BACKUP_DIR"
         echo "==> Scanning $BACKUP_DIR for UpdraftPlus backup files..."
 
+        # UpdraftPlus names start with backup_YYYY-MM-DD-HHMM, so the glob's last
+        # match is the newest set; take every archive from that same set.
         shopt -s nullglob
         db_files=(backup_*-db.gz)
-        themes_files=(backup_*-themes.zip)
-        uploads_files=(backup_*-uploads.zip)
-        plugins_files=(backup_*-plugins.zip)
         shopt -u nullglob
-
-        DB_GZ="''${db_files[0]:-}"
-        THEMES_ZIP="''${themes_files[0]:-}"
-        UPLOADS_ZIP="''${uploads_files[0]:-}"
-        PLUGINS_ZIP="''${plugins_files[0]:-}"
+        DB_GZ="''${db_files[-1]:-}"
+        SET="''${DB_GZ%-db.gz}"
+        pick() { [ -n "$SET" ] && [ -f "$SET-$1.zip" ] && echo "$SET-$1.zip" || true; }
+        THEMES_ZIP="$(pick themes)"
+        UPLOADS_ZIP="$(pick uploads)"
+        PLUGINS_ZIP="$(pick plugins)"
+        if [ "''${#db_files[@]}" -gt 1 ]; then
+          echo "    ''${#db_files[@]} backup sets found — using the newest: ''${SET#backup_}"
+        fi
 
         if [ -z "$DB_GZ" ];      then echo "ERROR: no database backup (backup_*_db.gz) found in $BACKUP_DIR"      >&2; exit 1; fi
         if [ -z "$THEMES_ZIP" ]; then echo "ERROR: no themes backup (backup_*_themes.zip) found in $BACKUP_DIR"   >&2; exit 1; fi
@@ -339,7 +353,7 @@
         # 1 — Themes
         echo ""
         echo "==> [1/7] Restoring themes..."
-        unzip -qo "$THEMES_ZIP" -d "$WP_DIR/wp-content/"
+        unzip -qo "$THEMES_ZIP" -d "$WP_DIR/wp-content/" ''${THEME_EXCLUDES[@]:+-x "''${THEME_EXCLUDES[@]}"}
 
         # 2 — Database
         echo "==> [2/7] Importing database..."
@@ -371,7 +385,7 @@
         # 4 — Plugins (optional)
         if [ -n "$PLUGINS_ZIP" ]; then
           echo "==> [4/7] Restoring plugins..."
-          unzip -qo "$PLUGINS_ZIP" -d "$WP_DIR/wp-content/"
+          unzip -qo "$PLUGINS_ZIP" -d "$WP_DIR/wp-content/" ''${PLUGIN_EXCLUDES[@]:+-x "''${PLUGIN_EXCLUDES[@]}"}
         else
           echo "==> [4/7] No plugins archive found — skipping."
         fi
@@ -407,6 +421,9 @@
           --path="$WP_DIR"
         rm -f "$WP_DIR/wp-content/cache/wpo-cache/''${WP_HOST}/index.html" \
               "$WP_DIR/wp-content/cache/wpo-cache/''${WP_HOST}/index.html.gz"
+        if [ "''${WP_THEME:-eckbauer}" != eckbauer ]; then
+          wp theme activate "$WP_THEME" --path="$WP_DIR"
+        fi
 
         echo ""
         echo "==> Import complete. Run 'nix run' to start WordPress at $WP_URL"
