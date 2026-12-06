@@ -65,8 +65,8 @@ img { height: auto; }
 .eb-board {
 	display: block;
 	flex: none;
-	inline-size: 3.5rem;
-	block-size: 3.5rem;
+	inline-size: 4.5rem;
+	block-size: 4.5rem;
 	border: 2px solid #1a1a1a;
 	background:
 		/* white pawn on h8: top-right square */
@@ -108,7 +108,7 @@ img { height: auto; }
 	margin-bottom: 0.2rem;
 }
 @media (max-width: 599px) {
-	.eb-board { inline-size: 2.75rem; block-size: 2.75rem; }
+	.eb-board { inline-size: 3.25rem; block-size: 3.25rem; }
 	.eb-brand__tagline { font-size: 0.62rem; }
 	.eb-brand__year { display: none; }
 }
