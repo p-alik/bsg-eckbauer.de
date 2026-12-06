@@ -430,12 +430,22 @@
       '';
     };
 
+    # ── deploy-staging: theme / production backup to a staging site over SSH ──
+    deployStaging = pkgs.writeShellApplication {
+      name = "deploy-staging";
+      runtimeInputs = [ pkgs.openssh pkgs.rsync pkgs.curl pkgs.openssl pkgs.coreutils ];
+      text = ''
+        WP_CLI_PHAR="${pkgs.wp-cli}/share/wp-cli/wp-cli.phar"
+      '' + builtins.readFile ./scripts/deploy-staging.sh;
+    };
+
   in {
     packages.${system} = {
       default = wpDev;
       theme-zip = themeZip;
       plugin-zip = pluginZip;
       import-backup = importBackup;
+      deploy-staging = deployStaging;
     };
 
     apps.${system} = {
@@ -454,6 +464,10 @@
       import-backup = {
         type = "app";
         program = "${importBackup}/bin/import-backup";
+      };
+      deploy-staging = {
+        type = "app";
+        program = "${deployStaging}/bin/deploy-staging";
       };
     };
 

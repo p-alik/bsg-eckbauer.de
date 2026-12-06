@@ -120,6 +120,37 @@ When done, `nix run` again to start the server and verify at <http://localhost:8
 WP_THEME=eckbauer-modern nix run
 ```
 
+The newest set is used when the directory holds several backups; themes and plugins
+symlinked from this repo are never overwritten.
+
+## Staging site over SSH
+
+`nix run .#deploy-staging` copies the newest production backup and the repo's
+`eckbauer-modern` theme to a staging WordPress (installed with the hosting package)
+over SSH. Target settings go into the untracked `.deploy.env`:
+
+```bash
+REMOTE=user@ssh-host
+REMOTE_DIR=path/to/wordpress     # relative to the SSH home
+SITE_URL=http://staging.example
+BACKUP_DIR=~/Downloads           # optional
+```
+
+```bash
+nix run .#deploy-staging -- full    # first time: auth, DB, uploads, plugins, themes, theme
+nix run .#deploy-staging -- theme   # after theme changes: shows the diff, then syncs
+nix run .#deploy-staging -- auth    # change the HTTP basic-auth login
+```
+
+Run it in a terminal: the SSH password and the basic-auth login are prompted
+(the SSH password once per run). `full` locks the site with HTTP basic auth before any
+data arrives, saves the old staging DB to `~/bsg-import/` on the server, switches the
+table prefix to the backup's `wp_`, rewrites the production URL, deactivates
+`better-wp-security` and `updraftplus` (so staging never uploads backups to production
+storage) and hides the site from search engines. Users and passwords stay those of the
+backup. Without HTTPS, basic auth keeps out visitors and crawlers but the password
+crosses the network unencrypted.
+
 ---
 
 ## Theme — Eckbauer (child of Twenty Ten)

@@ -6,3 +6,6 @@ result
 
 # upload packages (nix run .#theme-zip / .#plugin-zip)
 *.zip
+
+# staging deploy target (nix run .#deploy-staging)
+.deploy.env
