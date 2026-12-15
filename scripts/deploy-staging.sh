@@ -229,9 +229,13 @@ RewriteRule . /index.php [L]
 HTACCESS
   rwp rewrite flush --skip-plugins
 
-  echo "==> [8/8] Clearing caches and removing uploaded archives..."
-  r "rm -rf $REMOTE_DIR/wp-content/cache/* && rm -f $IMPORT_DIR/backup_*"
+  echo "==> [8/8] Removing uploaded archives..."
+  r "rm -f $IMPORT_DIR/backup_*"
 fi
+# WP-Optimize (from the backup) serves finished pages from wp-content/cache:
+# without clearing it, theme changes stay invisible until the cache expires.
+echo "==> Clearing page and object cache..."
+r "rm -rf $REMOTE_DIR/wp-content/cache/*"
 rwp cache flush --skip-plugins
 
 echo ""
